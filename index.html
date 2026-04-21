@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Pop - Botana Creativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --rosa-claro: #fff0f8;
+    --naranja: #ffe4c4;
+    --azul: #c0e0ff;
+    --morado: #e0c4ff;
+    --verde: #c4ffdd;
+    --primary: #c084fc;
+    --secondary: #f472b6;
+}
+
+body{
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #4a2c6b;
+    background-color: var(--rosa-claro);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NAVEGACIÓN */
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 40px;
+    background: rgba(255, 240, 248, 0.97);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    transition: transform 0.4s ease;
+}
+
+.logo{
+    position: absolute;
+    left: 40px;
+    width: 54px;
+    height: 54px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(192, 132, 252, 0.25);
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+nav a, .btn-carrito-nav{
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.4s ease;
+    border: none;
+    cursor: pointer;
+}
+
+nav a:hover, .btn-carrito-nav:hover{
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 12px 25px rgba(192, 132, 252, 0.4);
+}
+
+/* CARRITO LATERAL */
+#carrito-panel {
+    position: fixed;
+    right: -350px;
+    top: 0;
+    width: 320px;
+    height: 100%;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 2000;
+    transition: 0.5s;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#carrito-panel.active { right: 0; }
+
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--rosa-claro);
+    padding-bottom: 10px;
+}
+
+#lista-carrito {
+    list-style: none;
+    padding: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.btn-del {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+/* PRODUCTOS */
+.productos{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px 20px 80px;
+}
+
+.producto{
+    width: 260px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.producto:hover{ transform: translateY(-15px) scale(1.05); }
+.producto:nth-child(1) { background: var(--naranja); }
+.producto:nth-child(2) { background: var(--azul); }
+.producto:nth-child(3) { background: var(--morado); }
+.producto:nth-child(4) { background: var(--verde); }
+
+.producto img{ width: 100%; height: 170px; object-fit: cover; }
+.producto .desc{ padding: 20px 15px; text-align: center; font-weight: 500; flex-grow: 1; }
+
+.btn-add {
+    background: white;
+    border: none;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: var(--primary);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover { background: var(--primary); color: white; }
+
+/* Otros estilos existentes... */
+.texto, .servicios-box {
+    max-width: 820px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 26px;
+    padding: 40px 35px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.carrusel{ padding: 120px 20px 50px; overflow: hidden; position: relative; }
+.carrusel-inner{ display: flex; gap: 25px; animation: slide 28s linear infinite; width: max-content; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.carrusel img{ width: 340px; height: 200px; border-radius: 24px; object-fit: cover; }
+
+.footer { padding: 40px; background: #d8b4fe; text-align: center; margin-top: 50px; }
+
+/* ===== TIPOGRAFÍA PRO ===== */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    animation: fadeUp 1s ease;
+}
+
+p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+    animation: fadeUp 1.2s ease;
+}
+
+/* ANIMACIÓN SUAVE */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TEXTOS MÁS ATRACTIVOS */
+.texto h2, .servicios h2, .mapa h2 {
+    font-size: 2.3rem;
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* BLOQUES CON VIDA */
+.texto, .servicios-box {
+    transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.texto:hover, .servicios-box:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(192,132,252,0.25);
+}
+
+/* PRODUCTOS MÁS PRO */
+.producto:hover {
+    transform: translateY(-15px) scale(1.07) rotate(1deg);
+    box-shadow: 0 25px 45px rgba(192,132,252,0.35);
+}
+
+/* BOTONES MÁS DINÁMICOS */
+.btn-add {
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== MAPA MEJORADO ===== */
+.mapa {
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CONTENEDOR PARA EFECTO */
+.mapa iframe {
+    width: 100%;
+    max-width: 1200px;
+    height: 520px;
+    border-radius: 30px;
+    border: none;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* EFECTO TÁCTIL (MOUSE / TOUCH FEEL) */
+.mapa iframe:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+/* ANIMACIÓN DE ENTRADA MAPA */
+.mapa iframe {
+    animation: fadeUp 1.3s ease;
+}
+
+/* NAV MÁS SUAVE */
+nav a, .btn-carrito-nav {
+    position: relative;
+    overflow: hidden;
+}
+
+nav a::after, .btn-carrito-nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after, .btn-carrito-nav:hover::after {
+    left: 0;
+}
+
+/* LOGO MÁS VIVO */
+.logo:hover {
+    transform: scale(1.15) rotate(10deg);
+}
+
+/* SCROLL SUAVE */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CONTADOR ANIMADO ===== */
+#count {
+    display: inline-block;
+    min-width: 20px;
+    transition: transform 0.3s ease;
+}
+
+.count-anim {
+    transform: scale(1.4);
+}
+
+/* ===== TOTAL ANIMADO ===== */
+#total {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.total-anim {
+    transform: scale(1.2);
+}
+
+/* ===== BOTONES CARRITO MÁS ARRIBA (DOBLE) ===== */
+/* ===== BOTONES CARRITO RESPONSIVE PRO ===== */
+#carrito-panel div:last-child {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding-top: 10px;
+}
+
+/* BOTONES */
+#carrito-panel button {
+    margin-top: 8px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: all 0.25s ease;
+}
+
+/* HOVER */
+#carrito-panel button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* CLICK */
+#carrito-panel button:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+/* ===== CARRUSEL MEJORADO ===== */
+.carrusel-inner {
+    animation: slide 20s linear infinite;
+}
+
+.carrusel-inner:hover {
+    animation-play-state: paused;
+}
+
+.carrusel img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.carrusel img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* =========================
+   📱 RESPONSIVE CELULAR
+========================= */
+@media (max-width: 768px) {
+
+    /* NAV */
+    nav {
+        height: auto;
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .logo {
+        position: static;
+        width: 45px;
+        height: 45px;
+    }
+
+    nav a, .btn-carrito-nav {
+        font-size: 0.75rem;
+        padding: 8px 14px;
+    }
+
+    /* CARRUSEL */
+    .carrusel {
+        padding-top: 100px;
+    }
+
+    .carrusel img {
+        width: 260px;
+        height: 160px;
+    }
+
+    /* TEXTOS */
+    .texto, .servicios-box {
+        padding: 25px 18px;
+        margin: 25px 10px;
+    }
+
+    h2 {
+        font-size: 1.6rem !important;
+    }
+
+    p {
+        font-size: 0.95rem;
+    }
+
+    /* PRODUCTOS */
+    .productos {
+        gap: 20px;
+        padding: 20px 10px 60px;
+    }
+
+    .producto {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    .producto img {
+        height: 150px;
+    }
+
+    /* BOTÓN AGREGAR */
+    .btn-add {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    
+
+    #carrito-panel.active {
+        right: 0;
+    }
+
+    /* MAPA */
+    .mapa iframe {
+        width: 100%;
+        height: 400px;
+        border-radius: 20px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 30px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="logo"><img src="logo2.jpg" width="53px" alt="L"></div>
+    <a href="https://www.instagram.com/sspice.pop/">instagram</a>
+    <button class="btn-carrito-nav" onclick="toggleCarrito()">🛒 Carrito (<span id="count">0</span>)</button>
+    <a href="https://wa.me/526642599075" target="_blank">WhatsApp</a>
+</nav>
+
+<div id="carrito-panel">
+    <div class="carrito-header">
+        <h3>Tu Pedido 🍭</h3>
+        <button onclick="toggleCarrito()" style="border:none; background:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <ul id="lista-carrito">
+        </ul>
+    <div style="padding-top:20px; border-top: 2px solid var(--rosa-claro)">
+        <strong>Total: $<span id="total">0</span></strong>
+        <button onclick="vaciarCarrito()" style="width:100%; margin-top:10px; border:none; padding:10px; border-radius:10px; cursor:pointer;">Vaciar</button>
+        <button onclick="enviarPedido()" style="width:100%; margin-top:5px; background:var(--primary); color:white; border:none; padding:10px; border-radius:10px; font-weight:bold; cursor:pointer;">Finalizar por WhatsApp</button>
+    </div>
+</div>
+
+<div class="carrusel">
+    <div class="carrusel-inner">
+        <img src="carrusel1.jpg"> <img src="carrusel2.jpg"> <img src="carrusel3.jpg">
+        <img src="carrusel4.jpg"> <img src="carrusel5.jpg"> <img src="carrusel1.jpg">
+    </div>
+</div>
+
+<div class="texto">
+    <h2 style="color:#c084fc;">Bienvenidos a Spice Pop</h2>
+    <p>somos una marca creativa que transforma la jícama en una botana divertida y deliciosa. Ofrecemos jicaletas personalizables, donde tu eliges el chile en polvo y el nivel de picante que más te guste.
+    Creamos figuras únicas como estrellas y formas originales, haciendo cada jicaleta especial. Usamos ingredientes frescos y de calidad para darte un snack rico, saludable y totalmente a tu estilo.</p>
+</div>
+
+<div class="productos">
+    <div class="producto">
+        <img src="rojo.jpg">
+        <div class="desc">.- jicaleta estrella⭐ <br>.-chile: tajín/sandía<br><b>$35</b></div>
+        <button class="btn-add" onclick="agregarCarrito('jicaleta ⭐ tajín/sandía', 35)">Agregar +</button>
+    </div>
+    <div class="producto">
+        <img src="azul.jpg">
+        <div class="desc">.- jicaleta en forma de círculo <br>
+    .-chile: mora azul 🫐<br><b>$30</b></div>
+        <button class="btn-add" onclick="agregarCarrito('.- jicaleta 🔵 mora azul', 30)">Agregar +</button>
+    </div>
+    <div class="producto">
+        <img src="morada.jpg">
+        <div class="desc"><center>.- jicaleta corazón <br>
+    .-chile: uva 🍇</center><br><b>$35</b></div>
+        <button class="btn-add" onclick="agregarCarrito('jicaleta ❤️ .-chile: uva', 35)">Agregar +</button>
+    </div>
+    <div class="producto">
+        <img src="mixta.jpg">
+        <div class="desc">.- jicaleta mariposa 🦋<br>
+    .-chile: combinación de tu preferencia</center><br><b>$40</b></div>
+        <button class="btn-add" onclick="agregarCarrito('jicaleta 🦋 combinada', 40)">Agregar +</button>
+    </div>
+</div>
+
+
+<script>
+// LÓGICA DEL CARRITO (Basada en tus imágenes)
+let carrito = [];
+let total = 0;
+
+function agregarCarrito(nombre, precio) {
+    carrito.push({nombre, precio});
+    total += precio;
+    actualizarInterfaz();
+    // Abrir el carrito automáticamente al agregar
+    document.getElementById("carrito-panel").classList.add("active");
+}
+function actualizarInterfaz() {
+    const lista = document.getElementById("lista-carrito");
+    const count = document.getElementById("count");
+    const totalEl = document.getElementById("total");
+
+    lista.innerHTML = "";
+
+    carrito.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "item-carrito";
+        li.innerHTML = `
+            <span>${item.nombre} - $${item.precio}</span>
+            <button class="btn-del" onclick="eliminar(${index})">Eliminar</button>
+        `;
+        lista.appendChild(li);
+    });
+
+    totalEl.textContent = total;
+    count.textContent = carrito.length;
+
+    /* ANIMACIONES */
+    count.classList.add("count-anim");
+    setTimeout(() => count.classList.remove("count-anim"), 300);
+
+    totalEl.classList.add("total-anim");
+    setTimeout(() => totalEl.classList.remove("total-anim"), 300);
+}
+function eliminar(i) {
+    total -= carrito[i].precio;
+    carrito.splice(i, 1);
+    actualizarInterfaz();
+}
+
+function vaciarCarrito() {
+    carrito = [];
+    total = 0;
+    actualizarInterfaz();
+}
+
+function toggleCarrito() {
+    document.getElementById("carrito-panel").classList.toggle("active");
+}
+
+function enviarPedido() {
+    if(carrito.length === 0) return alert("El carrito está vacío");
+    
+    let mensaje = "¡Hola Spice Pop! Quisiera ordenar:\n";
+    carrito.forEach(item => {
+        mensaje += `- ${item.nombre} ($${item.precio})\n`;
+    });
+    mensaje += `\nTotal a pagar: $${total}`;
+    
+    const url = `https://wa.me/526642599075?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+}
+
+// Control del Navbar al hacer scroll
+let lastScrollTop = 0;
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > lastScrollTop && scrollTop > 100) {
+        navbar.style.transform = 'translateY(-100%)';
+    } else {
+        navbar.style.transform = 'translateY(0)';
+    }
+    lastScrollTop = scrollTop;
+});
+
+</script>
+<div class="servicios">
+    <center><h2>Nuestros Servicios</h2></center>
+    <div class="servicios-box">
+        <p>en spice-pop ofrecemos una esperiencia fresca, deliciosa y original que se adapta a cualquier ocasión y asi llevamos el sabor y diversion a tu evento✨ <br>
+        <center>.-🏫 reuniones escolares <br>
+        .-🎈 eventos <br>
+        .-🎂 cumpleaños <br>
+        .-📌 local propio
+        </center>
+        </p>
+    </div>
+</div>
+
+
+
+<div class="mapa">
+    <h2 style="margin-bottom: 15px; color: var(--primary);">Nuestro Local</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3358.2!2d-116.8542!3d32.4972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDI5JzUwLjAiTiAxMTbCsDUxJzE1LjAiVw!5e0!3m2!1ses!2smx!4v1744500000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <br><br>
+</div>
+
+<div class="footer">
+    <p><strong>Spice Pop</strong><br>
+    Sabores únicos, frescos y personalizados.<br> 
+Del Sol #23772 Fracc, Villa del
+Sol, 22205 Tijuana, B.C.</p>
+</div>
+
+<script>
+let lastScrollTop = 0;
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > lastScrollTop && scrollTop > 100) {
+        navbar.style.transform = 'translateY(-100%)';
+    } else {
+        navbar.style.transform = 'translateY(0)';
+    }
+    lastScrollTop = scrollTop;
+});
+</script>
+</body>
+</html>
